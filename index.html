@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>qta-ems-once-case-207-szHveaPd</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f4f6fa;
+      color: #1f2d3d;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Microsoft YaHei", Arial, sans-serif;
+      font-size: 12px;
+    }
+
+    .page {
+      min-width: 1015px;
+      min-height: 176px;
+      background: #f4f6fa;
+    }
+
+    .topbar {
+      height: 42px;
+      background: #fff;
+      border-bottom: 1px solid #e6ebf2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 15px 0 9px;
+    }
+
+    .title-wrap {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .back {
+      color: #246fe5;
+      font-size: 20px;
+      line-height: 1;
+      margin-right: 15px;
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .title {
+      color: #17233d;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .intro {
+      color: #17233d;
+      font-size: 12px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .intro::after,
+    .external::after {
+      content: "";
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      margin-left: 3px;
+      background:
+        linear-gradient(#246fe5, #246fe5) right 1px top 1px / 5px 1px no-repeat,
+        linear-gradient(#246fe5, #246fe5) right 1px top 1px / 1px 5px no-repeat,
+        linear-gradient(135deg, transparent 45%, #246fe5 47%, #246fe5 55%, transparent 57%) center / 8px 8px no-repeat;
+    }
+
+    .tabs {
+      height: 36px;
+      background: #fff;
+      display: flex;
+      align-items: flex-end;
+      gap: 25px;
+      padding-left: 14px;
+      border-bottom: 1px solid #e5eaf2;
+    }
+
+    .tab {
+      color: #17233d;
+      font-size: 12px;
+      line-height: 35px;
+      text-decoration: none;
+      position: relative;
+    }
+
+    .tab.active {
+      color: #246fe5;
+      font-weight: 600;
+    }
+
+    .tab.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 3px;
+      background: #246fe5;
+      border-radius: 2px 2px 0 0;
+    }
+
+    .content {
+      padding: 10px 8px 16px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .btn {
+      height: 28px;
+      min-width: 78px;
+      border-radius: 2px;
+      border: 1px solid #246fe5;
+      background: #fff;
+      color: #246fe5;
+      font-size: 12px;
+      cursor: default;
+    }
+
+    .btn.primary {
+      background: #246fe5;
+      color: #fff;
+    }
+
+    .table-card {
+      background: #fff;
+      border: 1px solid #e0e5ee;
+      box-shadow: 0 2px 8px rgba(31, 45, 61, 0.12);
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    table {
+      width: 1210px;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    thead th {
+      height: 31px;
+      background: #fbfcfe;
+      border-bottom: 1px solid #e0e5ee;
+      color: #6b778c;
+      font-weight: 400;
+      text-align: left;
+      padding: 0 10px;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      height: 54px;
+      border-bottom: 1px solid #edf1f6;
+      color: #17233d;
+      padding: 6px 10px;
+      vertical-align: middle;
+      word-break: break-all;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .name-col { width: 150px; }
+    .version-col { width: 72px; }
+    .status-col { width: 82px; }
+    .source-col { width: 150px; }
+    .machine-col { width: 160px; }
+    .replica-col { width: 126px; }
+    .details-col { width: 92px; }
+    .traffic-col { width: 86px; }
+    .resource-col { width: 130px; }
+    .desc-col { width: 95px; }
+    .creator-col { width: 72px; }
+    .op-col { width: 95px; }
+
+    a {
+      color: #246fe5;
+      text-decoration: none;
+    }
+
+    .muted {
+      color: #17233d;
+      line-height: 18px;
+    }
+
+    .status {
+      color: #0abf5b;
+      font-weight: 500;
+    }
+
+    .small {
+      display: block;
+      margin-top: 2px;
+      color: #17233d;
+      font-size: 11px;
+      line-height: 14px;
+    }
+
+    .machine {
+      line-height: 16px;
+    }
+
+    .external {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .icon-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      margin-right: 7px;
+      color: #246fe5;
+      vertical-align: middle;
+    }
+
+    .icon-chart {
+      width: 13px;
+      height: 13px;
+      border-left: 1px solid #246fe5;
+      border-bottom: 1px solid #246fe5;
+      position: relative;
+    }
+
+    .icon-chart::before,
+    .icon-chart::after {
+      content: "";
+      position: absolute;
+      bottom: 1px;
+      width: 2px;
+      background: #246fe5;
+    }
+
+    .icon-chart::before {
+      left: 3px;
+      height: 4px;
+    }
+
+    .icon-chart::after {
+      left: 8px;
+      height: 8px;
+    }
+
+    .icon-doc {
+      width: 10px;
+      height: 13px;
+      border: 1px solid #246fe5;
+      border-radius: 1px;
+      position: relative;
+    }
+
+    .icon-doc::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 2px;
+      width: 5px;
+      height: 1px;
+      background: #246fe5;
+      box-shadow: 0 3px 0 #246fe5;
+    }
+
+    .ops {
+      width: 86px;
+      line-height: 17px;
+    }
+
+    .ops a {
+      margin-right: 5px;
+      white-space: nowrap;
+    }
+
+    .ops a.disabled {
+      color: #9aa4b2;
+    }
+
+    .copy {
+      display: inline-block;
+      width: 9px;
+      height: 10px;
+      margin-left: 4px;
+      border: 1px solid #6b778c;
+      border-radius: 1px;
+      position: relative;
+      top: 1px;
+    }
+
+    .copy::before {
+      content: "";
+      position: absolute;
+      left: -3px;
+      top: 2px;
+      width: 7px;
+      height: 8px;
+      border: 1px solid #6b778c;
+      background: #fff;
+      z-index: -1;
+    }
+
+    .table-card::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .table-card::-webkit-scrollbar-track {
+      background: #c6ccd5;
+    }
+
+    .table-card::-webkit-scrollbar-thumb {
+      background: #8d98a7;
+      border-radius: 8px;
+    }
+
+    .table-card {
+      scrollbar-color: #8d98a7 #c6ccd5;
+      scrollbar-width: thin;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="title-wrap">
+        <a class="back" href="#" aria-label="返回">←</a>
+        <div class="title">qta-ems-once-case-207-szHveaPd</div>
+      </div>
+      <a class="intro" href="#">在线服务简介</a>
+    </header>
+
+    <nav class="tabs" aria-label="服务导航">
+      <a class="tab active" href="#">服务管理</a>
+      <a class="tab" href="#">服务调用</a>
+      <a class="tab" href="#">服务鉴权</a>
+      <a class="tab" href="#">服务请求记录</a>
+    </nav>
+
+    <main class="content">
+      <div class="actions">
+        <button class="btn primary">新增版本</button>
+        <button class="btn">流量分配</button>
+      </div>
+
+      <section class="table-card" aria-label="服务版本列表">
+        <table>
+          <thead>
+            <tr>
+              <th class="name-col">名称</th>
+              <th class="version-col">服务版本</th>
+              <th class="status-col">状态</th>
+              <th class="source-col">模型来源</th>
+              <th class="machine-col">当前机器来源</th>
+              <th class="replica-col">运行/期望副本数量</th>
+              <th class="details-col">服务详情</th>
+              <th class="traffic-col">流量分配</th>
+              <th class="resource-col">当前占用资源</th>
+              <th class="desc-col">描述</th>
+              <th class="creator-col">创建者</th>
+              <th class="op-col">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <a href="#">ms-vs8s9w7n-1</a>
+                <span class="small">qta-ems-once-case-207-szHveaPd</span>
+              </td>
+              <td>V1</td>
+              <td><span class="status">运行中</span></td>
+              <td>
+                <strong>镜像:</strong>
+                <span class="small">ccr.ccs.tencentyun...</span>
+              </td>
+              <td class="machine">
+                从CVM机器中选择<br>
+                <a class="external" href="#">tione-tai-bj-hgw-0B...</a><br>
+                <a class="external" href="#">动态</a>
+              </td>
+              <td>1/1</td>
+              <td>
+                <a class="icon-link" href="#" aria-label="监控"><span class="icon-chart"></span></a>
+                <a class="icon-link" href="#" aria-label="文档"><span class="icon-doc"></span></a>
+              </td>
+              <td>100</td>
+              <td>0.1C0.25G</td>
+              <td>Hello</td>
+              <td>
+                qta<br>
+                1000
+              </td>
+              <td>
+                <div class="ops">
+                  <a href="#">停止</a><a href="#">更新</a><a class="disabled" href="#">删除</a><br>
+                  <a href="#">扩缩容</a><br>
+                  <a class="external" href="#">打开WebUI页面</a><span class="copy" aria-hidden="true"></span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
